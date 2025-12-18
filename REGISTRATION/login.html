@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center><h1>LOGIN PAGE</h1></center>
+    <center>
+        <form action="" id="handleData">
+            <input type="text" placeholder="Enter email" required id="email"><br>
+            <input type="text" placeholder="Enter password" required id="password"><br>
+            <button>LOGIN</button>
+        </form>
+    </center>
+    <script>
+        let form=document.getElementById("handleData")
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            let email=document.getElementById("email").value 
+            let password=document.getElementById("password").value 
+            let a=localStorage.getItem("email")
+            let b=localStorage.getItem("password")
+            if(email===a&&password==b){
+                alert("login success")
+                window.location.href="home.html"
+            }else{
+                alert("invalid credentrials")
+            }
+            
+            
+        })
+    </script>
+</body>
+</html>

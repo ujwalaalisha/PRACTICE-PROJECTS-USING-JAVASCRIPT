@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center><h1>Signup page</h1></center>
+    <center>
+        <form action=""id=handleData>
+            <input type="text"placeholder="enter your name" required id="username"><br>
+            <input type="text"placeholder="enter email" required id="email"><br>
+            <input type="text"placeholder="phone" required id="phone"><br>
+            <input type="text"placeholder="enter password" required id="password"><br>
+            <button>Signup</button>
+        </form>
+    </center>
+    <script>
+        let form=document.getElementById("handleData")
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            let name=document.getElementById("username").value;
+            let email=document.getElementById("email").value;
+            let phone=document.getElementById("phone").value;
+            let password=document.getElementById("password").value;
+
+            localStorage.setItem("username",name);
+            localStorage.setItem("email",email);
+            localStorage.setItem("phone",phone);
+            localStorage.setItem("password",password);
+            alert("signup success..............")
+            form.reset()
+            window.location.href="login.html"
+        })
+    </script>
+</body>
+</html>
